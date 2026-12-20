@@ -939,6 +939,8 @@ Two tiers are shown as labelled buttons, each with an icon. The line under the r
 - `Lite` — `Lite renders faster and runs on smaller GPUs.`
 - `Pro` — `Pro takes longer but gives the best quality.`
 
+These two tiers are those of a Short in the `Video` format. Other projects have their own levels: a `3D Animation` short has `Animation quality` instead — `Low` (about 1 minute a scene), `Medium` (2 to 6 minutes, the default) or `Max` (about 9 minutes), see "Choosing a Format" under Shorts Mode; an `Edit` has none; posters and UGC ads have the modes `Lite`, `Pro` and `Max`.
+
 The default depends on your account: trial accounts (welcome credits, no plan) start on `Lite`, and accounts on a paid plan start on the quality set in `Settings` (`Pro` unless you changed it). You can switch either way before starting the generation.
 
 When a selected GPU has less than 31 GB of VRAM, an amber line adds `<GPU> has N GB of VRAM — Lite is recommended under 31 GB.`
@@ -1406,6 +1408,8 @@ Pick the format before you send the brief. Once the script is written, the butto
 
 `Edit` appears only when the service is making edits; otherwise the dialog shows two cards. Switching format puts the style back to that format's default (`Low-Poly` for 3D Animation, `Epic` for Edit), unless the look you had picked belongs to the new format.
 
+##### 3D Animation: Composer, Looks, Render Settings and Animation Quality
+
 In `3D Animation`:
 
 - The hero reads `Turn one clear brief into an animated short.`, with `Every scene is built in code as a 3D or 2D animation, in the style you pick, and filmed in sync with the voice. You direct it in chat. Nothing renders until you say so. Then redo any scene before you publish.` The placeholder is `Describe your animated short — or ask for ideas and I’ll brainstorm first.`, and once a script exists `Refine the short: tighten the hook, change what a scene shows, try another look...`. While the first reply is written the chat says `Writing and directing your short`, and the first plan reads `I drafted the short and directed each scene's animation. You can refine the script, what a scene builds, or the look from here.`
@@ -1453,6 +1457,8 @@ In `3D Animation`:
   The `plus … once for what the scenes share` part appears only for a short of two scenes or more. Each scene is charged a flat price for its level, whatever its length. You can change the level later in the project's `Settings` tab, under `Animation` > `Quality`: it applies to the scenes animated from then on (`Use Redo on a clip to remake that scene at this quality.`).
 - A short of two scenes or more also pays once, with its first scene, for the **film's assets**: the place and the things that come back, built once so they look the same in every scene. The estimate includes it.
 
+##### How an Animated Short Is Made
+
 **How an animated short is made.** The run goes voices, then the film's assets, then the scenes, then the final video:
 
 1. Every scene's voice is recorded first. The animation is as long as the voice, and what it shows lands on the words.
@@ -1461,6 +1467,8 @@ In `3D Animation`:
 4. Captions are burned in if they are on, and the final video is stitched as usual. The clip itself is silent: the narration is mixed in when the final video is stitched.
 
 While a scene is being made, its clip lists its steps and lights the current one: `Scene before` (`starts where it ends`, only when it opens on the scene before), `Writing` (`the scene, as code`), `Checking` (`that it runs and fits`), `Looking` (`at its frames`), `Fixing` (`what it saw`, only when needed) and `Filming` (`frame by frame`, then `saving the clip`). Every animation is checked before it is kept; one that fails its checks is not charged, and `Resume Generation` tries it again. If a scene fails on the service's side, the scenes not started yet are left for the next run, and each says `Not started: scene N failed on our side. Try again in a while.`
+
+##### An Animated Short on the Board
 
 **On the board.** Each scene of an animated short is a description, a script, a voice and an `animation` clip, which shows its first frame until you play it. There is no image and no character reference. The scene card counts two steps, `Voice` and `Animation`, and its `Schema` row counts `n/2`.
 
@@ -1476,7 +1484,11 @@ The cast column holds the `Film assets` card:
 
 The `Schema` tab has a matching `Film assets` row: `Not yet`, `Building`, `Ready`, or `Not needed` for a one-scene short.
 
+##### Joins Between Scenes
+
 **Joins.** Where the story stays in one place, a scene opens exactly where the one before ended, so you see no cut between them (a seamless join). Where it jumps to another place, the scenes are joined by a transition, as in any short. At `Medium` and `Max` a seamless join is checked too: the last frame of one scene is compared with the first frame of the next, and a difference is fixed like anything else seen in the scene. You can switch any join between the two on the board (see "Seamless Joins in an Animated Short").
+
+##### Changing an Animated Short
 
 **Changing an animated short.** What the scenes share is not kept in any one scene: the things that come back (a rocket, a mascot), the world and the colours are built once for the whole film, and each scene only places and moves them. That is why the same rocket looks the same in every scene. It also means there are two kinds of change, and they have different buttons.
 
@@ -1499,6 +1511,8 @@ To change something every scene shares, such as how a thing looks ("make the roc
 
 `Change the whole film` opens a dialog (`Every scene`): `Say what should look different in every scene: something that comes back, the world, the colours. Every scene is filmed again with it, and none is rewritten.` (placeholder `“Make the rocket red, with cream bands”`). It changes what the scenes share once and films every scene again with it. No scene is written again, so it costs far less than redoing each one: the price is the change plus a little for each scene animated so far, shown as a range on the button (`Change the film · ≈ <n> to <n> cr`) and in the settings (`≈ <n> to <n> cr for the N scenes animated so far.`). It takes a few minutes, and every clip shows `Changing the whole film` (`every scene again, a few minutes`) while it runs. If the change would break a scene, nothing changes and nothing is charged. It needs a short of two scenes or more. A scene made before the short had its shared assets is not reached and is left as it was: redo it to bring it in line.
 
+##### Title Font
+
 **Title font.** The big words and numbers of every scene are drawn in one font, the film's title font. `Default` is the animation's own (`The animation's own, tall and condensed`). You can pick it in `Render settings` (`Title font`, `The font of the big words and numbers in every scene. You can change it later in the project's settings.`) or later in the project's `Settings` tab, under `Animation` > `Title font`. The list offers only the fonts that can write the script's language, each drawn in its own face.
 
 - Before any scene is animated, picking a font only saves it, for free.
@@ -1509,7 +1523,7 @@ To change something every scene shares, such as how a thing looks ("make the roc
 
 Animated shorts are created from the desktop app and the web app, and from the iOS app.
 
-#### Messages You May See
+#### Messages You May See (3D animation)
 
 | Message | What it means |
 | --- | --- |
@@ -1539,6 +1553,8 @@ An **Edit** is a fast cut of real photos. The people, places and things the stor
 - While the first reply is written the chat says `Writing and directing your edit`. The first plan reads `I drafted the edit and picked what each scene shows. You can refine the script, the pictures it uses, or the look from here.`
 - Name names. Every person, place, year and figure in the script is something the edit can show, so a script full of names gives the richest edit.
 
+##### Edit Looks
+
 **The looks.** The Style pill shows the look's short name (tooltip `Edit look: <name>`) and opens the `Edit look` picker. It works like the `Animation style` picker: hover a card to watch the look, click to pick it, `Esc` closes. The default is `Epic`.
 
 | Card | Full name | What it looks like |
@@ -1550,9 +1566,13 @@ An **Edit** is a fast cut of real photos. The people, places and things the stor
 
 Each look has its own fonts; you don't pick a title font in an Edit. You can pick another look while refining the script.
 
+##### Your Own Photos in an Edit
+
 **Your own photos.** In an Edit the composer's assets pill is called `Photos`. It holds up to **3** of your own photos: `Attach your own photos: a person, a product, a place. The edit cuts them out and uses them beside the ones it finds.` The drop overlay reads `Attach to the edit`. As in 3D Animation, the photos go with the first message; a correction keeps the photos the script was written with. There is no `Characters` pill: the people in an edit are real photos, never library characters.
 
 **The script card** shows a chip such as `Edit · Epic`; hover it for the look's full name and tagline.
+
+##### Render Settings and the Cost of an Edit
 
 **Render settings.** `Generate` opens `Render settings` with:
 
@@ -1569,6 +1589,8 @@ There is no `Animation quality`, no `Title font`, no resolution and no runtime. 
 - Your own photos attached in the chat are not charged.
 - The estimate is a range, because nobody knows before the search how many pictures will be found and how many made. You are charged for what was actually gathered, never more than the top of the range.
 - An edit gathers at most 22 pictures at first, and a film keeps at most 40.
+
+##### How an Edit Is Made
 
 **How an edit is made.** The run goes voices, then the film's pictures, then the scenes, then the final video:
 
@@ -1587,6 +1609,8 @@ While a scene is being made, its clip lists its steps: `Editing` (`what each sho
 - **Real people are never made or altered with AI.** If no photo of a person is found, they are left out of the film rather than invented.
 - Only photos of public figures as adults are used: a photo that may show somebody under eighteen is skipped.
 - Pictures the image model makes are only of things nobody photographed. A made picture that comes out with invented lettering on it, or with a person in it, is thrown away.
+
+##### An Edit on the Board
 
 **On the board.** Each scene of an edit is a description, a script, a voice and an `edit` clip. The scene card counts `Voice` and `Edit`. Between the project card and the script sits the **`Assets` box**, which holds the film's pictures. There is no `Project assets` card unless the edit has characters, and no `Film assets` card. Joins between scenes are always a transition or a cut: an edit has no `Seamless` switch.
 
@@ -1616,6 +1640,8 @@ When the film holds 40 pictures, both say `This film holds no more pictures`.
 
 The **`Assets` window** (from `View all`) shows `<n> in the film · <m> not found`, with `Add` and `New` at the top. A `Not found` section lists the pictures the film goes without: `No photo of these was found. Open one to look again, make it with AI or bring your own.`
 
+##### Adding and Changing an Edit's Pictures
+
 **Adding a picture: `New asset`.** `A PNG for this film, ready to layer with its captions`.
 
 1. Choose `Real photo` or `Made with AI`.
@@ -1644,6 +1670,8 @@ The new picture joins the box. You are charged only if a picture comes out. A ne
 While a picture is changing, its dialog says so (`Getting another one and cutting it out`, `Changing it and cutting it out`, `Cutting it out`) and the tile shows a spinner. You can close the dialog and keep working.
 
 **Changing an edit's pictures.** A changed picture does not change the clips by itself. The scenes that show it keep the old version (amber dot) until you click `Update scene N · <n> cr` in the box or in the picture's dialog (`Films the same cut again with the pictures as they are now`). This films the same cut again with the new pictures, for a small price per scene, in under a minute each. While it runs the clip shows `Filming this scene again` (`the same cut with its new pictures, under a minute`). The button is unavailable while the project is generating (`The project is generating: wait for it to finish`).
+
+##### Changing an Edit's Scenes
 
 **Changing a scene.** Under each `edit` clip:
 
@@ -1743,7 +1771,7 @@ The plan card the assistant replies with has an `Assets` block listing every ass
 
 Each scene row in the plan also shows the asset chips it uses next to its character chips, so you can see where a product or outfit lands before rendering anything.
 
-#### Messages You May See
+#### Messages You May See (attaching assets)
 
 These appear while you attach assets, or when `Create project` fails for the same reason.
 
@@ -9141,6 +9169,10 @@ If the network is busy or down, Aificient Studio tries again on its own, up to t
 #### Is the video labelled as made with AI?
 
 The AI-generated label on TikTok and the altered or synthetic content notice on YouTube come switched on, and you can change them before you post. For a faceless film, the YouTube notice starts from the film's own AI disclosure, so it is off when the film has no AI-made shots.
+
+#### Can I run my videos as paid ads on Meta, TikTok or Google?
+
+Yes. `Publish` posts a video to your own account. To run it as a paid ad, download it and upload it to your ad account on Meta, TikTok or Google. Check each platform's rules on AI-made ads and label it as they ask.
 
 ### The Affiliate Program
 
