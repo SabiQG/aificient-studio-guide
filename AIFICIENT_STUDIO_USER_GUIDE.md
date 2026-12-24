@@ -4050,7 +4050,7 @@ GPU renders join the same per-GPU queue as History scene videos, so a busy GPU i
 
 > **Note:** If you close the app while a poster render is in progress, reopening the project reattaches to it and the sidebar and canvas pick the progress back up. The same goes for the poster or its first frame while it is being drawn: the app follows that image again instead of drawing it twice. Starting a generation before it lands shows `The poster's picture is still being drawn. Wait for it to finish, then try again.`
 
-> **Note:** In `Pro` and `Max`, a poster designed from zero that shows people can take a little longer to start: the app clears it with the video provider first, automatically. An imported poster that is a photo of a real person cannot be animated in `Pro` or `Max`.
+> **Note:** In `Pro` and `Max`, a poster designed from zero that shows people can take a little longer to start: the app clears it with the video provider first, automatically. An imported poster that is a photo of a real person cannot be animated in `Pro` or `Max`; use `Lite`.
 
 #### Messages You May See
 
@@ -4058,12 +4058,12 @@ These come back on the `Final video` node and in the generation error summary wh
 
 | Message | What it means |
 | --- | --- |
-| `The video provider doesn't take photos of real people in Pro or Max. Use a poster without them.` | Your imported poster shows a real person. Import a poster without one, or design it from a prompt. |
-| `The video provider wouldn't approve the people in this poster. Change the poster and try again.` | The people in a poster designed from zero were not accepted. Rewrite the poster prompt. |
-| `The video provider refused the people in this poster. Change the poster and try again.` | The people could not be cleared right now. Try again later, or rewrite the poster prompt. |
+| `The video provider doesn't take photos of real people in Pro or Max. Animate this poster in Lite instead.` | Your imported poster shows a real person. Switch the `Mode` to `Lite`, `Apply changes`, and render again. |
+| `The video provider wouldn't approve the people in this poster. Animate it in Lite, or change the poster and try again.` | The people in a poster designed from zero were not accepted. Use `Lite`, or rewrite the poster prompt. |
+| `The video provider refused the people in this poster. Animate it in Lite instead.` | The people could not be cleared right now. Use `Lite`. |
 | `Too many images were registered with the video provider in the last few minutes. Try again shortly.` | A short wait is needed. Render again in a few minutes. |
 | `Couldn't register this poster with the video provider. Try again in a minute.` | A passing failure. Render again shortly. |
-| `The video provider's safety filter refused this poster. Change the poster and try again.` | The poster image was refused. |
+| `The video provider's safety filter refused this poster. Animate it in Lite, or change the poster and try again.` | The poster image was refused. |
 | `The video provider's safety filter refused the animation's description. Change it and try again.` | Rewrite the video prompt. |
 | `The video provider's safety filter blocked the finished animation. Render it again, or change the animation's description.` | The result was blocked after rendering. |
 | `The video provider rejected this animation's settings. Try another mode or length.` | Change the mode or the length in `Settings`. |
@@ -4147,7 +4147,7 @@ Open a poster from the side menu (`Posters`).
 - **The run card**, while it generates: `Drawing the poster`, `Drawing the first frame`, `Sending to Aificient Cloud`, `Animating the poster`.
 - **The animation.** It plays at the top. While it renders, the still shows `Animating · N%` or its place in the queue; before anything exists, `Nothing generated yet`.
   - A number on the frame opens the earlier versions (`Previous versions`, `Use this one`, `Delete`). During a run: `The poster is generating. Wait for it to finish to change versions.`
-- **If the render failed:** a card says why (or `The animation didn't render.`) and `Its credits were refunded.` When the poster isn't set to `Lite` and the failure wasn't a safety refusal, the card offers `Animate in Lite` with its price.
+- **If the render failed:** a card says why (or `The animation didn't render.`) and `Its credits were refunded.` When the poster isn't set to `Lite`, the card offers `Animate in Lite` with its price.
 - **Rating and publishing.** `How is this animation?` has thumbs up and down (a thumbs-down opens `Why the dislike?`). `Publish` (`Straight to your accounts`) posts the animation to TikTok, Instagram or YouTube.
 - **The next step:**
   - Stills missing: `Generate the stills and the animation`, or `Or only the stills`.
@@ -4186,7 +4186,7 @@ To delete only the animation and keep both stills, use the desktop or web app. O
 
 | Message | When | What to do |
 |---|---|---|
-| `The animation didn't render.` · `Its credits were refunded.` | A render failed | Tap `Render the animation again`, or `Animate in Lite` if the card offers it. |
+| `The animation didn't render.` · `Its credits were refunded.` | A render failed | Tap `Animate in Lite`, or `Render the animation again`. |
 | `The poster is generating. Wait for it to finish to change versions.` | Earlier versions opened during a run | Wait. |
 | `Nothing generated yet` | A new poster | Tap `Generate the stills and the animation`. |
 | `Unsaved changes` | `Video settings` changed but not saved | Tap `Save settings` or `Discard`. |
@@ -9846,9 +9846,9 @@ On the `Video settings` screen, `Start generation` is disabled until a runtime i
 
 ### Pro or Max will not animate my poster
 
-**Why:** `Pro` and `Max` render with a video provider that refuses photos of real people and has its own safety filter. The refusal appears on the `Final video` node and in the generation error summary, for example `The video provider doesn't take photos of real people in Pro or Max. Use a poster without them.`
+**Why:** `Pro` and `Max` render with a video provider that refuses photos of real people and has its own safety filter. The refusal appears on the `Final video` node and in the generation error summary, for example `The video provider doesn't take photos of real people in Pro or Max. Animate this poster in Lite instead.`
 
-**Fix:** Use a poster without real people, or change its prompt, and render again. For a refused description, rewrite the video prompt. A render refused when it is submitted is not charged. See "Rendering and Resuming a Poster" for every message.
+**Fix:** In the poster's `Settings` tab set `Mode` to `Lite`, `Apply changes`, and render again; `Lite` takes any poster. For a refused description, rewrite the video prompt. A render refused when it is submitted is not charged. See "Rendering and Resuming a Poster" for every message.
 
 ### My imported poster is refused as the wrong shape
 
