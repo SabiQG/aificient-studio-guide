@@ -84,7 +84,7 @@ Aificient Studio helps you create AI-generated video from a written idea. You st
 - Create reusable characters, and add new ones to a story at any point.
 - Build a project **asset base** (products, wardrobe, locations, props) that the script weaves into scenes and that characters can wear, so a real brand, outfit, or place stays consistent across the whole video.
 - Generate scene images, narration, sound effects, video clips, and a final stitched video.
-- Narrate in any of fifteen languages, picked by hand or read from what you wrote, with a narrator voice from the app's library, one of thousands more in the `Voice library`, or your own clone. You can change the narrator's voice from the canvas at any time.
+- Narrate in any of fifteen languages, picked by hand or read from what you wrote, with a narrator voice from the app's library, one of thousands more in the `Voice library`, or your own clone. You can change the narrator's voice at any time, from the project's `Settings` or from the canvas.
 - Clone your own voice from a few recordings and narrate with it.
 - Animate a poster, one you already have or one the app designs for you.
 - Make a short creator-style ad (a **UGC ad**) for a product, a course, or an event from your photos or a product page, a creator, and a voice. Or open it on something impossible with `Crazy hook`.
@@ -306,6 +306,7 @@ The session is remembered on the device.
 | Screen | When | What to do |
 | --- | --- | --- |
 | `This account is set to be deleted` | You asked to delete the account and the waiting period has not ended. | It explains what will be deleted (your projects, videos, voices and sign-in details are deleted for good) and shows your email. `Keep my account` cancels the deletion. If support closed the account, the button is `Write to support` instead. `Sign out` leaves it as it is. |
+| `Your account is suspended` | The account was blocked for breaking the terms of use. | `Write to support` if you think it is a mistake. `Cancel subscription` appears if you have an App Store subscription. You can also `Sign out` or `Delete account`. |
 | `Test build` / `No devnet access` | A test build, with an account not approved for its test environment. | `This account doesn't have access to the Aificient devnet yet. To request it, write to <support email>.` `Request access` opens an email (subject `Devnet access`), `Check again` retries, `Sign out` leaves. |
 | `Time to update` | The app is too old for your account. | `This version of Aificient no longer works with your account. Update to version X to pick up right where you left off.` Tap `Update on the App Store`. This screen cannot be closed. |
 
@@ -884,12 +885,14 @@ If GPU rentals are paused for maintenance, the modal shows `Under maintenance` �
 
 Before starting generation, the app shows render settings. This section describes the Shorts render-settings screen for the `Video` format. A `3D Animation` short and an `Edit` have their own rows (no resolution, quality or runtime) — see "Choosing a Format: Video, 3D Animation or Edit" and "Edit". A poster has its own, shorter version of the same screen — see "Creating a Poster Project" — and a UGC ad has `Video settings` — see "Video Settings for a UGC Ad".
 
-The screen's header reads `Render settings` with the video's title, and its back button is `Back to chat`.
+The screen's header reads `Render settings` with the video's title, and its back button is `Back to chat`. The rows go `Aspect ratio`, `Quality`, `Resolution`, `Images and audio only`, `Runtime`, `Style` and `Voice`: `Style` and `Voice` come last because the script has already chosen them.
 
 ### Format
 
 - `Aspect ratio` — `Portrait` (default, `Portrait — TikTok, Reels and Shorts.`) or `Landscape` (`Landscape — YouTube and desktop.`). Use portrait (9:16) for vertical/social video and landscape (16:9) for widescreen video.
 - `Resolution` — `1080p` (`Full HD output.`) or `720p` (`HD output — faster to render.`). `720p` is selected by default.
+- `Style` — the art style of the pictures and clips. It starts on the style the script was written in; click it to pick another one before you start. The words of the script stay the same, and changing it here costs nothing. Shown only when the service offers it.
+- `Voice` — who narrates, with the flag of what the voice speaks and its gender. It opens the voice picker, with `Automatic` for a female or a male voice. The row is not shown when a character picked from your library narrates with a voice of their own.
 
 > **Cost:** `720p` is much cheaper to render with very similar quality; `1080p` costs more per clip.
 
@@ -1402,7 +1405,7 @@ Pick the format before you send the brief. Once the script is written, the butto
 
 | Format | What each scene is | Style picker |
 |---|---|---|
-| `Video` | `Each scene is an AI image brought to life by a video model, in the visual style you pick.` This is Shorts as it has always worked. | `Visual style` (Cinematic, Disney-style 3D, Anime...) |
+| `Video` | `Each scene is an AI image brought to life by a video model, in the visual style you pick.` This is Shorts as it has always worked. | `Visual style` (Cinematic, 3D Family, Anime...) |
 | `3D Animation` | `Each scene is a 3D or 2D animation written in code and filmed, in sync with the narration.` | `Animation style` |
 | `Edit` | `Real photos, cut out and cut together, with big captions behind and in front of the people. For biographies, explainers and motivation.` | `Edit look` |
 
@@ -1440,10 +1443,11 @@ In `3D Animation`:
 - The script card shows a chip such as `3D animation · Low-Poly` (or `2D animation · Flat`); hover it for the look's full name and tagline. Each scene's description is what its animator builds, moment by moment, tied to the words of the narration.
 - `Generate` opens `Render settings` with:
   - `Aspect ratio` (`Portrait` / `Landscape`).
-  - `Animation` — the look, for example `Low-Poly World: each scene is written as a 3D animation in code, checked and filmed in sync with its narration. 6 scenes · ≈ <credits>`.
   - `Animation quality` — `Low`, `Medium` or `Max` (see below).
-  - `Title font` — the font of the big words and numbers in every scene (see the **Title font** paragraph below). Shown only when the service offers it.
   - `Voices only` — `Stops after the narration, so you can hear it before paying for the animations.`
+  - `Title font` — the font of the big words and numbers in every scene (see the **Title font** paragraph below). Shown only when the service offers it.
+  - `Style` — the look, for example `Low-Poly`, under `3D scenes, in sync with the narration.` Click the look to pick another one: `Change look` asks for it in the chat, where every scene is directed again and the narration stays word for word. It costs the same as any other change to the script.
+  - `Voice` — who narrates (see "Render Settings").
 
   There is no resolution or runtime to choose: animations are written and filmed in the cloud, so no GPU is needed. The button reads `Start generation` (`Start voices` with `Voices only` on), and its summary line reads like `9:16 · 3D Animation · Low-Poly · ≈ <credits>` (`… · Voices` with `Voices only` on, `Loading price…` until the price arrives).
 - `Animation quality` is how hard each scene is worked, and what it costs. Under the switch the row says what the level is, how long a scene takes and what it costs: `<what it is> Takes <time> and costs <n> cr a scene, plus <n> to <n> cr once for what the scenes share.`
@@ -1505,6 +1509,8 @@ A scene you change keeps its joins: it still opens where the scene before ended 
 
 An animated clip has no `Delete video` button: `Redo` makes it again. Recording a scene's narration again removes its animation too, because the animation is timed to the voice.
 
+You can still change the narrator's voice of a finished short, in the project's `Settings` tab > `Narrator` > `Change`. The animations are kept: each scene is filmed again as it is, in time with the new voice, so it looks the same and costs a little a scene on top of the new narrations (see "Changing the Voice").
+
 When a scene changes, its finished cut and the final video go with the old clip. Every dialog ends with `Rebuild the final with Stitch Final Video afterwards.`: use the button at the bottom of the right sidebar. The old clip is kept among the scene's earlier versions (see "Earlier Versions of a Scene").
 
 To change something every scene shares, such as how a thing looks ("make the rocket red, with cream bands"), the world ("set it at night") or the colours, use `Change the whole film`. It is in the project's `Settings` tab, under `Animation`, and both dialogs above link to it (`Should it look different in every scene? Change the whole film`). Do not adjust such a thing scene by scene: an adjustment reaches its own scene only, so the rocket would turn red there and stay as it was everywhere else.
@@ -1513,7 +1519,7 @@ To change something every scene shares, such as how a thing looks ("make the roc
 
 ##### Title Font
 
-**Title font.** The big words and numbers of every scene are drawn in one font, the film's title font. `Default` is the animation's own (`The animation's own, tall and condensed`). You can pick it in `Render settings` (`Title font`, `The font of the big words and numbers in every scene. You can change it later in the project's settings.`) or later in the project's `Settings` tab, under `Animation` > `Title font`. The list offers only the fonts that can write the script's language, each drawn in its own face.
+**Title font.** The big words and numbers of every scene are drawn in one font, the film's title font. `Default` is the animation's own (`The animation's own, tall and condensed`). You can pick it in `Render settings` (`Title font`, `The big words in every scene.`) or later in the project's `Settings` tab, under `Animation` > `Title font`. The list offers only the fonts that can write the script's language, each drawn in its own face.
 
 - Before any scene is animated, picking a font only saves it, for free.
 - Once scenes are animated, the app asks first: `Change the title font` — `The big words and numbers of every scene will be drawn in <font>. The N scenes animated so far are filmed again with it. Nothing else in them changes.` — with `Cancel` and `Change the font · ≈ <n> cr`. No scene is written again. While it runs, the field reads `Filming the scenes again with the new font…` and each clip shows `Filming again in the new font` (`every animated scene, about a minute each`). Then `Stitch Final Video` rebuilds the final video.
@@ -1577,8 +1583,9 @@ Each look has its own fonts; you don't pick a title font in an Edit. You can pic
 **Render settings.** `Generate` opens `Render settings` with:
 
 - `Aspect ratio` (`Portrait` / `Landscape`).
-- `Edit`: `<Look name>: photos are found for the whole film and cut out once, then each scene is cut to its narration. <n> scenes · ≈ <a> to <b> cr, by how many pictures it needs. Captions are part of the picture.`
 - `Voices only`: `Stops after the narration, so you can hear it before paying for the edit.`
+- `Style`: the look, for example `Epic`, under `Real photos, cut to the narration.` The price depends on how many pictures each scene needs, and captions are part of the picture. Click the look to pick another one: `Change look` asks for it in the chat, where every scene is directed again and the narration stays word for word. It costs the same as any other change to the script.
+- `Voice`: who narrates (see "Render Settings").
 
 There is no `Animation quality`, no `Title font`, no resolution and no runtime. The summary line reads like `9:16 · Edit · Epic · ≈ <a> to <b> cr` (`… · Voices` with `Voices only` on).
 
@@ -1682,7 +1689,7 @@ While a picture is changing, its dialog says so (`Getting another one and cuttin
 
 Both cost the scene price, shown on the dialog's button (`Adjust · ≈ <n> cr`, `Redo · ≈ <n> cr`). If a scene needs a picture the box doesn't have, it can look for up to 3 more, charged like any picture found or made. As in 3D Animation, rebuild the final with `Stitch Final Video` afterwards. An edit has no `Change the whole film`: to change a picture everywhere, change it in the `Assets` box and update the scenes.
 
-**Settings tab.** An edit's `Settings` tab has `Format` (`Aspect ratio`), `Edit` (`<Look name>. The captions are part of the picture, so there are none to turn on. Use Adjust or Redo on a clip to change its scene.`) and `Audio`. There is no `Captions` section, no quality and no title font. The look can't be changed in an existing edit: start a new Short for another look.
+**Settings tab.** An edit's `Settings` tab has `Format` (`Aspect ratio`), `Edit` (`<Look name>. The captions are part of the picture, so there are none to turn on. Use Adjust or Redo on a clip to change its scene.`), `Narrator` (the voice, with `Change`) and `Audio`. There is no `Captions` section, no quality and no title font. The look can't be changed in an existing edit: start a new Short for another look.
 
 **Edit with AI in an edit.** The assistant's opening suggestions become `Which pictures does the film use?`, `Add a real photo of the main place in the story` and `Make scene 2 punchier`. On top of adjusting, redoing and making scenes, it can:
 
@@ -1807,7 +1814,16 @@ The frame is hidden when the window is too narrow for it, and both the words and
 
 #### Brainstorm
 
-There is no `Brainstorm` switch. The **first brief of a new Shorts chat** decides by itself: describe a video and the assistant writes the script; ask for ideas, or send a topic or a rough direction, and it brainstorms five directions first.
+There is no `Brainstorm` switch. The **first brief of a new Shorts chat** decides by itself: describe a video, or ask for one about a specific subject, and the assistant writes the script; ask for ideas, or send only a bare topic, and it brainstorms five directions first.
+
+When your first message could mean either (for example `a reel for my shop`), the assistant asks which one you want. It writes the question for your message and in its language, says what each path gives you, and puts two buttons under it:
+
+| Option | What happens |
+| --- | --- |
+| `Write the script` | The assistant writes the full script from your prompt as it is. |
+| `See 5 ideas` | The assistant brainstorms five directions from your prompt. |
+
+You can also answer by typing: say `ideas` or `write the script`, or add more about the video. What you type is added to your prompt. No script or ideas are written until you answer. A clear first message is never asked about.
 
 Only that first message is routed this way. Corrections never are, and a chat seeded from a picked idea always writes the story.
 
@@ -1816,7 +1832,7 @@ When the assistant answers with ideas, the Shorts chat becomes a brainstorm chat
 Typical workflow:
 
 1. Enter a topic or rough direction (for example "ideas for a coffee brand launch").
-2. Review the five generated directions.
+2. Review the five generated directions. Each is a title and a line or two on what happens in the video. On a computer they are a list; in a phone-sized browser window they are cards you swipe through sideways, one idea at a time, with dots under them that show which one you are on.
 3. Ask for more options or corrections. The reply reads `Updated. These are the revised directions based on your latest correction.`
 4. Click `Write story` on the idea you like. The app opens a Shorts chat seeded with that idea and writes the full script.
 
@@ -2019,14 +2035,14 @@ On an iPad, or an iPhone Duo opened out, the examples are always open on the rig
 
 #### The Plan Card
 
-A Short's or a poster's plan arrives as a card, after `<title> — N scenes. Have a look, ask for changes, or create it.` (poster: `<title> — a N-second poster animation. …`):
+A Short's or a poster's plan arrives as a card, after two sentences on why it is told that way, in the language you wrote in (after a correction, what changed and why). When they cannot be written the line is `Here's your short. Ask for changes, or create it.` (`Here's your poster. …`):
 
 - `Short plan` or `Poster plan`, the title and its facts (a poster's style, or `From zero` / `Imported poster`); for an animation, a strip such as `3D animation · Low-Poly` or `Edit · Epic`.
 - `N sources` (or `Web search`) for a script written from a search: tap it for `Sources · searched <day>`.
 - Sections: `Narrator`, `Characters`, `Assets` (`AI planned` marks the plan's own) and `Scenes` (`Show N more scenes` / `Show less`); for a poster, `Poster` or `Assets · N`, `Characters`, and `Prompts`.
 - `Create short` or `Create poster`: `Creating it is free. Images, voices and video cost credits as you generate them.`
 
-The button opens `Render settings` for a Short (`Aspect ratio` `Portrait` / `Landscape`, `Resolution`, `Quality` `Lite` / `Pro`, `Images and audio only`; for an animation, the look and its price (`Loading price…`), `Animation quality` and `Title font` where offered, not for an Edit, and `Voices only`) or `Video settings` for a poster (`Aspect ratio`, `Resolution`, `Mode` `Lite` / `Pro` / `Max`, `Video duration`, `Images only`). It ends in `Start generation` (or `Start images and audio`, `Start voices`, `Start images`) over a summary line. The quality starts on `Pro` if you have an active plan and chose Pro in `Settings > Video`, otherwise on `Lite`. Starting opens the new project and empties Create; it runs on Aificient Cloud.
+The button opens `Render settings` for a Short (`Aspect ratio` `Portrait` / `Landscape`, `Quality` `Lite` / `Pro`, `Resolution`, `Images and audio only`, `Style` where offered, and `Voice` unless a library character narrates with their own; for an animation, `Animation quality` where offered, not for an Edit, `Voices only`, `Title font` where offered, not for an Edit, `Style`, the look (tap it to ask for another one in the chat), and `Voice`) or `Video settings` for a poster (`Aspect ratio`, `Mode` `Lite` / `Pro` / `Max`, `Resolution`, `Video duration`, `Images only`). It ends in `Start generation` (or `Start images and audio`, `Start voices`, `Start images`) over a summary line. The quality starts on `Pro` if you have an active plan and chose Pro in `Settings > Video`, otherwise on `Lite`. Starting opens the new project and empties Create; it runs on Aificient Cloud.
 
 #### Credits Cards in the Chat
 
@@ -2129,19 +2145,19 @@ The style pill shows the short name of the current style, or `Style`. It opens a
 | Pill name | Full name | Tagline |
 | --- | --- | --- |
 | `Cinematic` | Cinematic Realistic | Photoreal, filmic lighting |
-| `3D Disney` | 3D Disney-style Animation | Glossy, expressive 3D animation |
-| `Collage` | Editorial Collage (Vox-style) | Cut-paper news explainer collage |
+| `3D Family` | 3D Family Animation | Glossy, expressive 3D animation |
+| `Collage` | Editorial Collage | Cut-paper news explainer collage |
 | `Stickman` | Stickman Animation | Simple stick figures, flat worlds |
-| `Rubber Hose` | Rubber Hose Cartoon (Cuphead-style) | Bendy 1930s toons, inked & grainy |
-| `Cartoon` | Classic Cartoon (Tom & Jerry) | Bold, bouncy hand-drawn toons |
-| `Anime` | Japanese Anime (Studio Ghibli) | Painterly anime warmth |
+| `Rubber Hose` | Rubber Hose Cartoon | Bendy 1930s toons, inked & grainy |
+| `Cartoon` | Classic Cartoon | Bold, bouncy hand-drawn toons |
+| `Anime` | Japanese Anime | Painterly anime warmth |
 | `Pixel` | Retro Pixel Art | Crunchy retro pixel art |
 | `Comic` | Comic Book / Manga | Inked panels & halftones |
 | `Watercolor` | Artistic Watercolor | Soft, flowing watercolor |
 | `Low Poly` | Low Poly / Geometric | Faceted geometric shapes |
 | `Isometric` | Isometric Animation | Clean isometric dioramas |
 
-`Collage`, `Stickman` and `Rubber Hose` are the newest. `Rubber Hose` draws the 1930s golden-age cartoon look that Cuphead revived: noodle limbs, pie-cut eyes, white gloves, painted backgrounds and film grain. The style affects concept writing and visual generation.
+`Collage`, `Stickman` and `Rubber Hose` are the newest. `Rubber Hose` draws the 1930s golden-age cartoon look: noodle limbs, pie-cut eyes, white gloves, painted backgrounds and film grain. The style affects concept writing and visual generation.
 
 > **Tip:** You can change the style while refining a concept in the chat: pick a different style and send a correction, and the new style is applied to the refined concept. If you change it more than once, the most recent selection wins.
 
@@ -2456,15 +2472,23 @@ If the lookup fails (for example offline), the card falls back to `Automatic` wi
 2. Pick a different voice. The `Change narrator` confirmation opens, headed with the voice's name and gender. It reads `The narrator will speak with <name>` (` — the default <gender> voice for the language` for `Automatic`) and says what happens to existing narration (see the messages below).
 3. Click `Change and re-record` (or `Change voice` when nothing was recorded yet) to confirm, or `Cancel`.
 
-Confirming saves the narrator. When narration existed, an images-and-audio run starts right away to re-record it.
+Confirming saves the narrator. When narration existed, a run starts right away to re-record it.
 
-> **Cost:** Re-recording costs the audio price times the narrated scenes; the confirmation shows the total as `About N credits.`
+The same voice and picker are in the project's `Settings` tab, under `Narrator` > `Change`.
+
+**In a `3D Animation` short or an `Edit`,** the clips are timed to the voice, so they are made again with it, but the animations are kept: each scene is filmed again as it is, in time with the new voice. Nothing is written again, so it looks the same.
+
+- When every scene had its clip, the run goes on to the end: the new narrations, every scene filmed again, and the final video.
+- When only some scenes were animated, only the voices are recorded now. The scenes that were animated are filmed again when you finish the film with `Resume Generation`.
+- `Change` is off while a scene is being animated (`Wait for the generation to finish`).
+
+> **Cost:** Re-recording costs the audio price times the narrated scenes, plus a little for each animated scene filmed again; the confirmation shows the total as `About N credits.`
 
 #### Messages You May See
 
 | Message | What it means |
 | --- | --- |
-| `The narration of N scenes is re-recorded` | Narration exists. The confirmation adds `About N credits.` and `Scene images and rendered clips are kept; a clip is only re-rendered if its new narration no longer fits in it. The final video is stitched again.` |
+| `The narration of N scenes is re-recorded` | Narration exists. The confirmation adds `About N credits.` and `Scene images and rendered clips are kept; a clip is only re-rendered if its new narration no longer fits in it. The final video is stitched again.`; in a 3D Animation or Edit Short, `The animations are kept: the N scenes are filmed again in time with the new voice, and the final video is stitched again.` |
 | `No narration was recorded yet: every scene is narrated with this voice when you generate.` | Nothing is recorded yet, so nothing is re-recorded. |
 | `Cannot change the narrator while a generation is running` | The change is refused while a generation is running. |
 | `The narrator could not be changed.` | The change failed; the card shows this text. |
@@ -3075,7 +3099,7 @@ From each entry you can focus the related node or download the asset.
 
 ### Settings Tab
 
-The `Settings` tab controls project-specific video settings, in four sections: `Format`, `Model` (`Animation` in a `3D Animation` short, `Edit` in an Edit), `Audio`, and `Captions` (none in an Edit, whose words are part of the picture).
+The `Settings` tab controls project-specific video settings, in five sections: `Format`, `Model` (`Animation` in a `3D Animation` short, `Edit` in an Edit), `Narrator`, `Audio`, and `Captions` (none in an Edit, whose words are part of the picture).
 
 | Setting | What it does |
 | --- | --- |
@@ -3085,6 +3109,7 @@ The `Settings` tab controls project-specific video settings, in four sections: `
 | `Animation` > `Quality` (3D Animation only) | `Low`, `Medium` or `Max`. Saved as soon as you pick it; the line under it says what the level is, how long a scene takes and what it costs. It applies to scenes animated from then on. |
 | `Animation` > `Title font` (3D Animation only) | The font of the big words and numbers in every scene. Changing it once scenes are animated asks first, with a price (see "Choosing a Format: Video, 3D Animation or Edit"). |
 | `Animation` > `Change the whole film` (3D Animation, two scenes or more) | Opens the dialog that changes something every scene shares, with its price under the button. |
+| `Narrator` | The narrator's voice, with a preview and `Change`. It is saved after its own confirmation, not with `Apply changes`, and records the narration again (see "Changing the Voice"). |
 | Speech pace | How fast the narration is spoken. |
 | Voice delay and scene tail | How long the voice waits before it enters a scene, and how long the scene runs on after it ends. |
 | SFX volume | How loud the video model's own soundtrack (ambience and effects) plays under your narration, in the preview and in the final stitch. Default 20%. |
@@ -3460,6 +3485,7 @@ Changes wait for the foot bar's `Discard` / `Apply changes`, even across tabs.
 | `Video` | `Quality` (`Lite` / `Pro`), `Resolution` (`1080p` / `720p`), `Aspect ratio` (`Set when the project was made.`) |
 | `Audio` | `Speech pace` (`Fast` to `Slow`), `Start voice delay`, `End voice delay` (0.05–3 s), `Transition duration` (0.05–1 s), `SFX volume` |
 | `Captions` | `Burn-in captions`, `Position`, `Font`, `Size`, `Text`, `Highlight`, `Outline`, `Background box`, live preview |
+| `Narrator` (3D and Edit; a video Short has it in `Cast`) | The narrator's voice and `Change voice`. It applies at once, after a confirmation |
 | `Project` | `Rename`, `Delete project` |
 
 See "Settings Tab" (section 17). Audio settings apply to narration recorded and scenes joined from then on. `Font` opens `Caption font` (see "AIFICIENT IOS APP: Captions and Fonts"). Notes above `Project` say what a caption change deletes: `The final video is deleted — join it again with captions on/off.`, `… to show the new style.`, `Captioned clips are deleted and burned again in the new style.`, `Word timings are deleted with the captions.` `Delete project` asks `Delete this project?` (`… Queued renders are refunded. This can't be undone.`).
@@ -3593,6 +3619,7 @@ An animated Short has `Scenes`, `Kit`, `Assets`, `Music` and `Settings`; an Edit
   - `Change the whole film` (`≈ X cr for the N scenes animated so far`).
   - `Aspect ratio`: `Set when the project was made.`
 - **`Edit`** card, in an Edit instead: the look and `Its words are part of the picture, so it has no captions.`
+- **`Narrator`** card: the voice and `Change voice`. It asks `Change narrator` with the cost. The animations are kept: each scene is filmed again as it is, in time with the new voice (see "Changing the Voice"). Shown when the service offers it.
 - `Audio`, `Captions` (not in an Edit), `Project` and the `Discard` / `Apply changes` bar: as in a video Short.
 
 #### A scene's page
@@ -3626,7 +3653,7 @@ Shared messages are under "AIFICIENT IOS APP: Video Shorts". The animation, titl
 |---|---|
 | `This Short is animated: it has no stills or rendered clips. Adjust or redo a scene's animation instead.` / `This Short is animated: it has no cast, and its scenes are written animations.` / `This Short is animated: that can't be changed on it here yet.` | Use `Adjust`, `Redo` or `Change the whole film`. |
 | `Scenes of an animated Short can't be added, moved or deleted yet.` | `Redo` a scene, or start a new Short. |
-| `The narrator of an animated Short can't be changed: every scene's animation is timed to its voice.` | Keep the voice, or start a new Short. |
+| `The narrator of an animated Short can't be changed: every scene's animation is timed to its voice.` | The service does not offer it yet. Try later. |
 | `The project is generating. Wait for it to finish, or stop it first.` / `The whole film is being changed. Wait for it to finish first.` / `A scene of this film is being animated. Wait for it to finish first.` / `This scene is already being animated. Its new clip appears when that finishes.` | Wait, or tap `Stop` on the run card. |
 | `The animation's quality and seamless scenes can't be changed here yet.` | Try later, or use the desktop. |
 | `Scene N has no animation, so the final video wasn't joined. Animate it from the project.` (or `Scenes N, M have no animation, …`) | Tap `Animate N scenes`. |
@@ -3918,8 +3945,8 @@ The plan that comes back is always the accurate record of what survived, so read
 | Setting | What it does | Default |
 | --- | --- | --- |
 | `Aspect ratio` | From zero: `9:16`, `3:4`, `1:1`, `4:3`, or `16:9` (`The poster's shape, and the animation's.`). Imported poster: read-only, `Set by the poster itself.` | The plan's shape (`3:4` for a poster designed from zero) |
-| `Resolution` | `1080p` (`Full HD output.`) or `720p` (`HD output — faster to render.`). | `720p` |
 | `Mode` | `Lite`, `Pro`, or `Max` (see "Lite, Pro, and Max"). The line under it describes the chosen mode. | `Lite` |
+| `Resolution` | `1080p` (`Full HD output.`) or `720p` (`HD output — faster to render.`). | `720p` |
 | `Video duration` | A slider, `How long the animation runs, 1–15 seconds.` | The plan's length |
 | `Images only` | `Stops after the poster images; skips the animation. Render it later from the project.` | Off |
 | `Runtime` | `Where the poster animation is rendered.` A poster is one clip, so this is a **single choice**: one GPU (`Local GPU`, or a rented one, with `busy` or `<n> in queue` when it has work) or `Aificient Cloud`. The `Aificient Cloud` row reads `<Mode> · <resolution> · <n>s · ≈ X cr`, the estimated cost of these settings. Hidden while `Images only` is on. | `Aificient Cloud`, when it is available |
@@ -4023,7 +4050,7 @@ GPU renders join the same per-GPU queue as History scene videos, so a busy GPU i
 
 > **Note:** If you close the app while a poster render is in progress, reopening the project reattaches to it and the sidebar and canvas pick the progress back up. The same goes for the poster or its first frame while it is being drawn: the app follows that image again instead of drawing it twice. Starting a generation before it lands shows `The poster's picture is still being drawn. Wait for it to finish, then try again.`
 
-> **Note:** In `Pro` and `Max`, a poster designed from zero that shows people can take a little longer to start: the app clears it with the video provider first, automatically. An imported poster that is a photo of a real person cannot be animated in `Pro` or `Max`; use `Lite`.
+> **Note:** In `Pro` and `Max`, a poster designed from zero that shows people can take a little longer to start: the app clears it with the video provider first, automatically. An imported poster that is a photo of a real person cannot be animated in `Pro` or `Max`.
 
 #### Messages You May See
 
@@ -4031,12 +4058,12 @@ These come back on the `Final video` node and in the generation error summary wh
 
 | Message | What it means |
 | --- | --- |
-| `The video provider doesn't take photos of real people in Pro or Max. Animate this poster in Lite instead.` | Your imported poster shows a real person. Switch the `Mode` to `Lite`, `Apply changes`, and render again. |
-| `The video provider wouldn't approve the people in this poster. Animate it in Lite, or change the poster and try again.` | The people in a poster designed from zero were not accepted. Use `Lite`, or rewrite the poster prompt. |
-| `The video provider refused the people in this poster. Animate it in Lite instead.` | The people could not be cleared right now. Use `Lite`. |
+| `The video provider doesn't take photos of real people in Pro or Max. Use a poster without them.` | Your imported poster shows a real person. Import a poster without one, or design it from a prompt. |
+| `The video provider wouldn't approve the people in this poster. Change the poster and try again.` | The people in a poster designed from zero were not accepted. Rewrite the poster prompt. |
+| `The video provider refused the people in this poster. Change the poster and try again.` | The people could not be cleared right now. Try again later, or rewrite the poster prompt. |
 | `Too many images were registered with the video provider in the last few minutes. Try again shortly.` | A short wait is needed. Render again in a few minutes. |
 | `Couldn't register this poster with the video provider. Try again in a minute.` | A passing failure. Render again shortly. |
-| `The video provider's safety filter refused this poster. Animate it in Lite, or change the poster and try again.` | The poster image was refused. |
+| `The video provider's safety filter refused this poster. Change the poster and try again.` | The poster image was refused. |
 | `The video provider's safety filter refused the animation's description. Change it and try again.` | Rewrite the video prompt. |
 | `The video provider's safety filter blocked the finished animation. Render it again, or change the animation's description.` | The result was blocked after rendering. |
 | `The video provider rejected this animation's settings. Try another mode or length.` | Change the mode or the length in `Settings`. |
@@ -4120,7 +4147,7 @@ Open a poster from the side menu (`Posters`).
 - **The run card**, while it generates: `Drawing the poster`, `Drawing the first frame`, `Sending to Aificient Cloud`, `Animating the poster`.
 - **The animation.** It plays at the top. While it renders, the still shows `Animating · N%` or its place in the queue; before anything exists, `Nothing generated yet`.
   - A number on the frame opens the earlier versions (`Previous versions`, `Use this one`, `Delete`). During a run: `The poster is generating. Wait for it to finish to change versions.`
-- **If the render failed:** a card says why (or `The animation didn't render.`) and `Its credits were refunded.` When the poster isn't set to `Lite`, the card offers `Animate in Lite` with its price.
+- **If the render failed:** a card says why (or `The animation didn't render.`) and `Its credits were refunded.` When the poster isn't set to `Lite` and the failure wasn't a safety refusal, the card offers `Animate in Lite` with its price.
 - **Rating and publishing.** `How is this animation?` has thumbs up and down (a thumbs-down opens `Why the dislike?`). `Publish` (`Straight to your accounts`) posts the animation to TikTok, Instagram or YouTube.
 - **The next step:**
   - Stills missing: `Generate the stills and the animation`, or `Or only the stills`.
@@ -4159,7 +4186,7 @@ To delete only the animation and keep both stills, use the desktop or web app. O
 
 | Message | When | What to do |
 |---|---|---|
-| `The animation didn't render.` · `Its credits were refunded.` | A render failed | Tap `Animate in Lite`, or `Render the animation again`. |
+| `The animation didn't render.` · `Its credits were refunded.` | A render failed | Tap `Render the animation again`, or `Animate in Lite` if the card offers it. |
 | `The poster is generating. Wait for it to finish to change versions.` | Earlier versions opened during a run | Wait. |
 | `Nothing generated yet` | A new poster | Tap `Generate the stills and the animation`. |
 | `Unsaved changes` | `Video settings` changed but not saved | Tap `Save settings` or `Discard`. |
@@ -4540,7 +4567,7 @@ The cards work as in "Suggestions, Confirmations, and Refusals" and "Questions W
 
 The same as in AIFICIENT DESKTOP, project by project, with the same rule for asking first (see "What It Can Do"). Differences in the iOS app:
 - No assistant in Faceless films, nor on a scene's page.
-- In a 3D animated Short it **won't** change the narrator's voice, add, move or delete scenes, or read every scene again at a new pace (it saves the pace for later recordings instead).
+- In a 3D animated Short it **won't** add, move or delete scenes, or read every scene again at a new pace (it saves the pace for later recordings instead).
 
 #### Web search on a Short
 
@@ -4579,7 +4606,7 @@ The general errors (`The assistant could not answer.`, `No connection. Check you
 | `Your storage quota is full — free up space and try again.` | Free space (Settings › Storage). |
 | `A generation run is active in this app; wait for it to finish or stop it …` / `Another device is generating this project right now; try again when it finishes.` / `A task is running on this project; wait for it to finish.` | Wait. It can stop a run in this app if you ask. |
 | `Wait for the generation to finish, then try again.` / `Wait for the change to the scenes to finish, then try again.` / `Wait for the clips rendering now to finish — scenes can't be added, moved or deleted meanwhile.` / `Wait for the images and voices being made to finish, then try again.` | Adding, moving or deleting a scene while something is made. Wait, then ask again. |
-| `Scenes of an animated Short can't be added, moved or deleted yet.` / `This project is an animated Short: every scene's animation is timed to the narrator's voice, so the voice stays as it is. …` | Not on iPhone. Change a scene with `Redo`, or start a new Short. |
+| `Scenes of an animated Short can't be added, moved or deleted yet.` | Not on iPhone. Change a scene with `Redo`, or start a new Short. |
 | `This project is an animated Short: it has no stills or rendered clips. …` / `…it has no cast or assets; its scenes are written animations.` | Ask to adjust or redo a scene's animation. |
 | `A film of one scene shares nothing between scenes: adjust or redo the scene instead.` / `The first scene has nothing before it to continue.` | Adjust or redo the scene; pick a later scene. |
 | `This project is an edit: its scenes are cut from photos, so it has no …` | Captions, title font, quality and whole-film changes aren't in that format. |
@@ -5004,7 +5031,7 @@ If something blocks sending, the button's tooltip says what:
 
 ### The Ad Plan
 
-The reply reads `Here's the ad plan. Refine it in chat, or generate the video when it looks right.` (`Here's the crazy hook. …`), followed by the plan card. The card is read-only and shows:
+The reply opens with two sentences on why the ad is told that way, in the language you wrote in (after a correction, what changed and why). When they cannot be written it reads `Here's the ad plan. Refine it in chat, or generate the video when it looks right.` (`Here's the crazy hook. …`). The plan card follows. It is read-only and shows:
 
 - An `Ad` or `Crazy Hook` eyebrow (with ` · Silent` on a silent plan) and the title. Chips show the angle (none on a silent plan), the total length, the format, and the language (flag and code; its tooltip reads `Text language` on a silent plan).
 - For a crazy hook, a `Hook` block: the hook idea, the event, `Reveal …`, and `Twist …`.
@@ -5038,7 +5065,8 @@ Keep typing to refine the plan; the placeholder reads `Refine the ad: punchier h
 | `Quality` | `Lite`, `Pro` or `Max` | A UGC ad **always starts on Lite**, on every plan. `Lite renders fastest, at 720p.`, `Pro moves more naturally, up to 1080p.` and `Max gives the best motion and detail.`, each followed by the video estimate. |
 | `Resolution` | `720p` or `1080p` | `1080p` is for Pro and Max (`Pro or Max. Lite renders at 720p.`) and is delivered as HEVC, with larger files. |
 | `Captions` | On or off | `Burned in with your usual caption style.` Starts from your global captions setting. |
-| `Generate storyboard only` | Off by default | `Every scene is sketched in four panels (≈ X cr). Stop there to check them before any video, then render from the project.` |
+| `Generate storyboard only` | Off by default | `Sketches only, no video. ≈ X cr.` Every scene is sketched in four panels; check them, then render from the project. |
+| `Voice` | Any voice | Who reads every line of the ad, with the flag of what the voice speaks and its gender. It starts on the plan's voice, or on the one picked in the composer. Not shown when a character from your library leads the ad with a voice of their own, or when the ad is silent. |
 
 The button reads `Start generation` (or `Create storyboards` with `Generate storyboard only` on), with a summary such as `9:16 · 30s · Lite · 720p · Captions · ≈ X cr`. There is no runtime choice: UGC ads render on Aificient Cloud.
 
@@ -5935,7 +5963,7 @@ While the outline is written, the chat shows `Outlining the film` and the stage 
 | Writing | `Choosing the angle`, `Laying out the chapters`, `Writing the style guide`, `Checking the outline` |
 | A correction | `Reading your notes`, `Reworking the outline`, `Checking the outline` |
 
-Then it answers `Here's the outline. Refine it in chat, or write the script when it looks right.` with the outline card:
+Then it answers with two sentences on why the film is told that way (`Here's the outline. Refine it in chat, or write the script when it looks right.` when they cannot be written) and the outline card:
 
 | Part | What it shows |
 | --- | --- |
@@ -5951,7 +5979,7 @@ The card shows no prices.
 
 #### Refining the Outline
 
-Every later message in the chat is a correction, for example "a darker angle", "merge two chapters", or "start with the accident". The answer reads `Updated. The outline reflects your latest direction.` A correction reuses the research already done instead of searching again.
+Every later message in the chat is a correction, for example "a darker angle", "merge two chapters", or "start with the accident". The answer says what changed and why (`Updated. The outline reflects your latest direction.` when it cannot be written). A correction reuses the research already done instead of searching again.
 
 - **Length and language:** the settings pill is locked now, so ask in words ("make it 30 minutes", "write it in Spanish").
 - **Kind and characters:** these are fixed by the first message. To change them, start a new chat.
@@ -5971,10 +5999,10 @@ Every later message in the chat is a correction, for example "a darker angle", "
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| `Narrator` | The voice that reads the film. The button opens the voice picker, which lists library voices only. `Automatic` (female or male) lets the app pick the default voice for the film's language. A preview button plays the voice. | `Automatic` |
-| `Style` | The look of the AI pictures, picked in the `Visual style` picker (see "Visual Style"). With `Only AI` every picture is drawn in it. With `Only real` only the animations follow it. Otherwise real photos and footage keep their own look. | The outline's style, or `Cinematic Realistic` |
 | `Pictures` | `Real + AI`: real photos and footage first (a documentary) or where the story needs them (a story), and the AI draws or animates the rest. `Only AI`: every picture is drawn for the film, and real people appear through places and objects of their time. `Only real`: only real photos and footage plus the animations, with no AI pictures and no AI video. | `Real + AI` |
 | `Animations` | Titles, labels, counters, charts, timelines and maps. `Templates only` uses the kit's templates, which are free. `Some`, `Normal` and `Lots` add pieces written for their moment, and the line shows about how many and `≈ <n> cr`. | `Normal` |
+| `Style` | The look of the AI pictures, picked in the `Visual style` picker (see "Visual Style"). With `Only AI` every picture is drawn in it. With `Only real` only the animations follow it. Otherwise real photos and footage keep their own look. | The outline's style, or `Cinematic Realistic` |
+| `Narrator` | The voice that reads the film. The button opens the voice picker, which lists library voices only. `Automatic` (female or male) lets the app pick the default voice for the film's language. The button shows the flag of what the voice speaks and its gender; each voice is played in the picker. | `Automatic` |
 
 `Advanced options` is folded. Its summary line reads, for example, `50% video · Normal pacing · Medium effort · Economy`.
 
@@ -8361,7 +8389,7 @@ The section has two parts with the same groups of questions: **AIFICIENT DESKTOP
 | Download final video | Output node on the center canvas, right scene sidebar > `Assets` > final video, or fullscreen media viewer. |
 | Share media | Fullscreen media viewer, when sharing is supported by the system. |
 | Which voice the narrator uses, or why it changed | The `Narrator` card on the center canvas — name, description, trait chips, and a notice when the service switched to the automatic voice. |
-| Change the narrator's voice | The `Narrator` card on the center canvas > `Change voice`, then `Change and re-record` (or the narrator's character card > `Edit` > `Voice`; locked for library characters — change those in the library). |
+| Change the narrator's voice | Right sidebar > `Settings` > `Narrator` > `Change`, or the `Narrator` card on the center canvas > `Change voice`, then `Change and re-record` (or the narrator's character card > `Edit` > `Voice`; locked for library characters — change those in the library). |
 | Edit a project character | Click the character node on the center canvas when the character is editable. |
 | Regenerate character visuals or a character's reference image | Character node (card) on the center canvas — `Edit` > `Regenerate image`; or right after adding the character, `Regenerate images + audio`. |
 | Keep a character recognizable while rewriting it with AI | Character editor > `AI` tab > `Keep the current look as reference`. |
@@ -8554,7 +8582,7 @@ In the iOS app the stable places are the **side menu** (the three-bar button at 
 | Earlier versions of a scene | The history badge at the top-left of the scene's stage (`Previous versions`; `Previous takes` in an ad). |
 | Rate a clip | `How is this clip?` under the clip on the scene's page. |
 | Change a transition | Tap the transition row between two scene cards (or `Change` in the scene's `Transition` fold); long-press it for `Use the project's crossfade`. |
-| Narrator voice | The `Cast` tab > `Change voice` (Short); the `Cast` tab > `Voice` card (UGC ad). |
+| Narrator voice | The `Cast` tab > `Change voice` (Short); the `Settings` tab > `Narrator` > `Change voice` (3D or Edit Short); the `Cast` tab > `Voice` card (UGC ad). |
 | Characters and assets of a project | The `Cast` and `Assets` tabs (an animated Short: `Kit` and `Assets`). |
 | Adjust, redo or change a 3D animated scene | The scene's page > `Summary` > `Adjust` / `Redo`; `Settings` tab > `Animation` > `Change the whole film`. |
 | Title font of an animated Short | `Settings` tab > `Animation` > `Title font`. |
@@ -9272,6 +9300,16 @@ Each entry names a symptom, why it happens, and what to do. Entries run by theme
 | `You're signed in, but your account couldn't be loaded yet.` | Wait. The app keeps retrying on its own; you do not need to sign in again. |
 | The account is closed and set to be deleted | Sign in to the iOS app if the deletion was requested there, or write to info@aificient.io. |
 
+### "Your account is suspended"
+
+**Why:** The account was blocked for breaking the terms of use. Nothing in it can be opened from the web, desktop or iOS app while it lasts.
+
+**Fix:** If you think it is a mistake, write to info@aificient.io from the address you signed in with. On the web and desktop the window has `Copy email` and `Sign out`. On iOS the screen has `Write to support`, `Sign out`, `Delete account` and, with an App Store subscription, `Cancel subscription`.
+
+### How do I report content in the iOS app?
+
+Press and hold the project in the side menu, or the character in Characters, and tap `Report content`. It is also in a project's Settings card and at the foot of a character's page. Pick a reason, add a detail if you want, and tap `Send report`.
+
 ### "No devnet access"
 
 **Why:** Only the Aificient test environment (devnet), used by test builds, shows this: an account there stays locked until it is approved. The released apps never show it.
@@ -9808,9 +9846,9 @@ On the `Video settings` screen, `Start generation` is disabled until a runtime i
 
 ### Pro or Max will not animate my poster
 
-**Why:** `Pro` and `Max` render with a video provider that refuses photos of real people and has its own safety filter. The refusal appears on the `Final video` node and in the generation error summary, for example `The video provider doesn't take photos of real people in Pro or Max. Animate this poster in Lite instead.`
+**Why:** `Pro` and `Max` render with a video provider that refuses photos of real people and has its own safety filter. The refusal appears on the `Final video` node and in the generation error summary, for example `The video provider doesn't take photos of real people in Pro or Max. Use a poster without them.`
 
-**Fix:** In the poster's `Settings` tab set `Mode` to `Lite`, `Apply changes`, and render again; `Lite` takes any poster. For a refused description, rewrite the video prompt. A render refused when it is submitted is not charged. See "Rendering and Resuming a Poster" for every message.
+**Fix:** Use a poster without real people, or change its prompt, and render again. For a refused description, rewrite the video prompt. A render refused when it is submitted is not charged. See "Rendering and Resuming a Poster" for every message.
 
 ### My imported poster is refused as the wrong shape
 
@@ -10408,11 +10446,11 @@ Use this when a character must wear the same outfit in every scene.
 
 Use this when the script is right but the narrator is not.
 
-1. On the canvas, open the `Narrator` card and click `Change voice`.
+1. In the project's `Settings` tab, click `Change` under `Narrator`, or open the `Narrator` card on the canvas and click `Change voice`.
 2. Pick a voice native to the script's language, a `Global` voice, one of `My voices`, or `Automatic`. Or `Browse thousands more voices` and pick one from the `Voice library` (it is saved to your shelf at the same time).
-3. Read the `Change narrator` confirmation: it tells you how many scenes are re-recorded and the approximate credits. Images and rendered clips are kept.
+3. Read the `Change narrator` confirmation: it tells you how many scenes are re-recorded and the approximate credits. Images and rendered clips are kept; in a `3D Animation` short or an `Edit`, each scene is filmed again as it is, in time with the new voice.
 4. Click `Change and re-record`. The narration is re-recorded straight away.
-5. `Resume Generation` to re-render only the clips whose new narration no longer fits, and to stitch the final video again.
+5. `Resume Generation` to re-render only the clips whose new narration no longer fits, and to stitch the final video again. A `3D Animation` short or an `Edit` that was finished does this on its own.
 
 ### Animate an Existing Poster
 
@@ -10850,7 +10888,7 @@ The spoken audio generated from the scene script.
 
 ### Narrator Card
 
-The canvas card between the cast and the scenes that shows the project's narrator voice and offers `Change voice`. Changing the voice re-records the narration; scene images and rendered clips are kept.
+The canvas card between the cast and the scenes that shows the project's narrator voice and offers `Change voice`. Changing the voice re-records the narration; scene images and rendered clips are kept (an animated short's scenes are filmed again as they are, in time with it).
 
 ### Needs Review
 
