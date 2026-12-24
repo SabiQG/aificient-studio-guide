@@ -1405,7 +1405,7 @@ Pick the format before you send the brief. Once the script is written, the butto
 
 | Format | What each scene is | Style picker |
 |---|---|---|
-| `Video` | `Each scene is an AI image brought to life by a video model, in the visual style you pick.` This is Shorts as it has always worked. | `Visual style` (Cinematic, 3D Family, Anime...) |
+| `Video` | `Each scene is an AI image brought to life by a video model, in the visual style you pick.` This is Shorts as it has always worked. | `Visual style` (Cinematic, 3D Animation, Anime...) |
 | `3D Animation` | `Each scene is a 3D or 2D animation written in code and filmed, in sync with the narration.` | `Animation style` |
 | `Edit` | `Real photos, cut out and cut together, with big captions behind and in front of the people. For biographies, explainers and motivation.` | `Edit look` |
 
@@ -2145,7 +2145,7 @@ The style pill shows the short name of the current style, or `Style`. It opens a
 | Pill name | Full name | Tagline |
 | --- | --- | --- |
 | `Cinematic` | Cinematic Realistic | Photoreal, filmic lighting |
-| `3D Family` | 3D Family Animation | Glossy, expressive 3D animation |
+| `3D Animation` | 3D Animation | Glossy, expressive 3D animation |
 | `Collage` | Editorial Collage | Cut-paper news explainer collage |
 | `Stickman` | Stickman Animation | Simple stick figures, flat worlds |
 | `Rubber Hose` | Rubber Hose Cartoon | Bendy 1930s toons, inked & grainy |
