@@ -1433,8 +1433,7 @@ In `3D Animation`:
   | **2D** | *Flat motion design, drawn with shapes, lines and type* | |
   | `Flat` | Flat Motion | Classic 2D motion design: bold shapes that slide, morph and wipe |
   | `Cut-Out` | Paper Cut-Out | Layered cut paper with soft shadows and parallax |
-  | `Type` | Kinetic Type | The words are the picture: giant type that moves with the voice |
-  | `Line Art` | Line Art | One-weight ink drawings that draw themselves on paper |
+  | `Line Art` | Line Art | Ink drawings that draw themselves and come to life, with people and animals who act |
 
 - There is no `Characters` pill: an animated short is narrated by one off-screen voice and everything on screen is built in code, so it cannot keep a library character's likeness. For a story with characters, `Toon` draws its people as chunky toy figures with faces, and anything else that acts (a talking object, an animal) as a mascot with big eyes.
 - The first scene is written as the hook: it opens on the most striking image of the story, with the camera already moving, so the Short grabs attention in its first second. *(3D and 2D looks only.)*
@@ -1800,7 +1799,7 @@ These appear while you attach assets, or when `Create project` fails for the sam
 
 #### Start From an Example
 
-The empty Shorts home has the hero words on the left and, on a wide enough window, a frame on the right that plays example shorts made in the app. For `Video` they are four shorts (the pyramids, the gold rush in pixel art, a car engine, a dog's wagging tail in 3D). For `3D Animation`, four: the Moon's phases in `Cosmos`, a `Cut-Out` short, a `Flat` short, and a `Toon` short about the light bulb that has been on since 1901. For `Edit`, three: `Nobody believed in her` in `Epic`, a fashion story in `Magazine`, and how Paris hated the Eiffel Tower in `Case File`.
+The empty Shorts home has the hero words on the left and, on a wide enough window, a frame on the right that plays example shorts made in the app. For `Video` they are four shorts (the pyramids, the gold rush in pixel art, a car engine, a dog's wagging tail in 3D). For `3D Animation`, four: the Moon's phases in `Cosmos`, a `Cut-Out` short, a `Flat` short, and a `Toon` short about how a rocket reaches space. For `Edit`, four: why high heels were made for men in `Magazine`, the theft of the Mona Lisa in `Case File`, Niki Lauda's 42 days in `Epic`, and the secrets hidden in famous logos in `Hype`.
 
 1. Watch the examples. Small markers under the frame (`Demo N of M: <title>`) jump between them, and the sound button reads `Sound on` / `Mute`.
 2. Click the capsule at the top of the frame (`Start from this example`). Its brief lands in the composer **and** the example's style (or animation look) is selected.
@@ -4063,7 +4062,7 @@ These come back on the `Final video` node and in the generation error summary wh
 | `The video provider refused the people in this poster. Animate it in Lite instead.` | The people could not be cleared right now. Use `Lite`. |
 | `Too many images were registered with the video provider in the last few minutes. Try again shortly.` | A short wait is needed. Render again in a few minutes. |
 | `Couldn't register this poster with the video provider. Try again in a minute.` | A passing failure. Render again shortly. |
-| `The video provider's safety filter refused this poster. Animate it in Lite, or change the poster and try again.` | The poster image was refused. |
+| `This poster couldn't be animated in this mode. Try it in Lite.` | `Pro` and `Max` didn't take the poster image. Use `Lite`, or change the poster. |
 | `The video provider's safety filter refused the animation's description. Change it and try again.` | Rewrite the video prompt. |
 | `The video provider's safety filter blocked the finished animation. Render it again, or change the animation's description.` | The result was blocked after rendering. |
 | `The video provider rejected this animation's settings. Try another mode or length.` | Change the mode or the length in `Settings`. |
@@ -4251,7 +4250,7 @@ While it thinks it shows `Thinking…`; while it works, `Working on the project 
 
 `Stop` (the square button) ends the current turn and shows `Cancelled.`; anything already produced is kept. Work it started that runs on its own, such as clips queued in Aificient Cloud or a job on a Faceless film, keeps going: ask the assistant to stop the generation (or the job), or stop it from the board.
 
-When an answer is complete, a small check (`Answer ready`) shows under it.
+When an answer is complete, a small check (`Answer ready`) shows under it. An answer that ends with a question for you has no check until you reply.
 
 Under each answer a timeline lists every action it ran in plain words. The running one is marked with a small moving ring, sometimes with a progress note under it; a failed one turns red with its reason. Examples: `Reading scene 3`, `Rewriting the narration of scene 3`, `Adding a scene at position 4`, `Changing the narrator voice`, `Turning captions off`, `Estimating the render cost`, `Rendering the missing clips`, `Setting the transition into scene 4`, `Adjusting the animation of scene 2`, `Changing the whole film`, `Searching the web`, `Laying the song on the video`, `Composing a song`, `Fixing the pronunciation in scene 2`, `Editing chapter 3`, `Editing the timeline of chapter 1`, `Pricing the pictures`, `Asking you`, `Looking at scene 3`, `Looking at the film's pictures`.
 
@@ -8243,7 +8242,7 @@ The section has two parts with the same groups of questions: **AIFICIENT DESKTOP
 | Brainstorm | Left sidebar > `New project`, choose `Shorts`, and ask for ideas (or send a topic) as the first message of a new chat; the assistant brainstorms five directions before writing. There is no switch. |
 | Examples, demo videos, or guides for a mode | The empty home screen of that mode: the example brief and demo clips on the right (`Start from this example`), the `See how …` button, and `Learn the tricks ↗`. |
 | Idea prompt or chat prompt | `Shorts` mode, in the bottom composer. |
-| Visual style | Creation home screen, the style pill below the prompt (twelve tiles, including `Collage`, `Stickman` and `Rubber Hose`). In a `3D Animation` short the same pill opens `Animation style` (13 looks). In an `Edit` it opens `Edit look` (4 looks). |
+| Visual style | Creation home screen, the style pill below the prompt (twelve tiles, including `Collage`, `Stickman` and `Rubber Hose`). In a `3D Animation` short the same pill opens `Animation style` (12 looks). In an `Edit` it opens `Edit look` (4 looks). |
 | Duration | The settings pill below the prompt (`Target duration`). |
 | Language | The same settings pill (`Narration language`). `Auto` by default — the app reads the language from your prompt — or pick one of the fifteen in the list. |
 | Composer options in a phone browser (style, language, duration, poster pipeline, crazy hook) | The `Options` pill below the prompt opens a bottom sheet with those controls. |
@@ -10710,7 +10709,7 @@ Terms used across this guide, in alphabetical order.
 
 ### 3D Animation (Animated Short)
 
-One of the three formats of a Short: each scene is a 3D or 2D animation written in code, checked, and filmed in sync with its narration, in one of 13 looks. No GPU is needed; scenes are changed with `Adjust`, `Redo` and `Change the whole film`.
+One of the three formats of a Short: each scene is a 3D or 2D animation written in code, checked, and filmed in sync with its narration, in one of 12 looks. No GPU is needed; scenes are changed with `Adjust`, `Redo` and `Change the whole film`.
 
 ### Aificient Cloud
 
